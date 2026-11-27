@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>2026年11月 AI 实战生态全景调研：方向、痛点、落地与变现</title>
+<style>
+  :root {
+    --pub-bg: #f6f5f1;
+    --pub-surface: #ffffff;
+    --pub-surface-alt: #f0eee8;
+    --pub-ink: #161922;
+    --pub-ink-2: #3d4452;
+    --pub-muted: #6b7280;
+    --pub-border: #e4e1d8;
+    --pub-accent: #0f766e;
+    --pub-accent-soft: #e6f4f1;
+    --pub-accent-dark: #0b5953;
+    --pub-gold: #b45309;
+    --pub-gold-soft: #fef3c7;
+    --pub-rose: #be123c;
+    --pub-rose-soft: #ffe4e6;
+    --pub-indigo: #3730a3;
+    --pub-indigo-soft: #e0e7ff;
+    --pub-radius: 14px;
+    --pub-shadow: 0 1px 2px rgba(22, 25, 34, 0.04), 0 8px 24px rgba(22, 25, 34, 0.04);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+    background: var(--pub-bg);
+    color: var(--pub-ink);
+    line-height: 1.68;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--pub-surface-alt);
+    padding: 1px 5px;
+    border-radius: 5px;
+    color: var(--pub-ink);
+  }
+
+  /* Sticky Top Nav */
+  .pub-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(246, 245, 241, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--pub-border);
+  }
+  .pub-nav-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    overflow-x: auto;
+  }
+  .pub-brand {
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--pub-ink);
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pub-brand-dot {
+    width: 9px; height: 9px; border-radius: 99px;
+    background: var(--pub-accent);
+    box-shadow: 0 0 0 3px var(--pub-accent-soft);
+  }
+  .pub-nav-links { display: flex; gap: 6px; flex-wrap: nowrap; }
+  .pub-nav-links a {
+    text-decoration: none;
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--pub-ink-2);
+    white-space: nowrap;
+    font-weight: 500;
+  }
+  .pub-nav-links a:hover, .pub-nav-links a.is-active {
+    background: var(--pub-accent-soft);
+    color: var(--pub-accent-dark);
+  }
+
+  /* Main Container */
+  .pub-wrap {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 26px 20px 72px;
+  }
+
+  /* Hero */
+  .pub-hero {
+    background: linear-gradient(135deg, #102a29 0%, #153e3b 55%, #1c4e4a 100%);
+    color: #f8fafc;
+    border-radius: 20px;
+    padding: 34px 34px 30px;
+    box-shadow: 0 18px 40px rgba(16, 42, 41, 0.14);
+    margin-bottom: 22px;
+    position: relative;
+    overflow: hidden;
+  }
+  .pub-hero::after {
+    content: "";
+    position: absolute;
+    right: -60px; top: -60px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.18), transparent 70%);
+    pointer-events: none;
+  }
+  .pub-hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .pub-pill {
+    display: inline-flex;
+    align-items: center;
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-weight: 600;
+  }
+  .pub-pill-hero { background: rgba(255,255,255,0.12); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.16); }
+  .pub-pill-gold-hero { background: rgba(245, 158, 11, 0.22); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.35); }
+  .pub-hero h1 {
+    margin: 0 0 10px;
+    font-size: clamp(23px, 3vw, 33px);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  .pub-hero-sub {
+    margin: 0 0 20px;
+    color: rgba(241, 245, 249, 0.86);
+    font-size: 14.5px;
+    max-width: 840px;
+  }
+  .pub-verdict {
+    background: rgba(255, 255, 255, 0.08);
+    border-left: 3px solid #fbbf24;
+    padding: 14px 18px;
+    border-radius: 0 12px 12px 0;
+    font-size: 14.5px;
+    color: #f8fafc;
+  }
+  .pub-verdict strong { color: #fde68a; }
+
+  /* KPI Grid */
+  .pub-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 30px;
+  }
+  .pub-kpi {
+    background: var(--pub-surface);
+    border: 1px solid var(--pub-border);
+    border-radius: var(--pub-radius);
+    padding: 18px 20px;
+    box-shadow: var(--pub-shadow);
+    break-inside: avoid;
+  }
+  .pub-kpi-label { font-size: 12.5px; color: var(--pub-muted); font-weight: 600; margin-bottom: 6px; }
+  .pub-kpi-val { font-size: 25px; font-weight: 800; color: var(--pub-ink); letter-spacing: -0.02em; line-height: 1.2; }
+  .pub-kpi-val span { font-size: 13px; font-weight: 600; color: var(--pub-accent); margin-left: 4px; }
+  .pub-kpi-note { font-size: 12.5px; color: var(--pub-ink-2); margin-top: 6px; }
+
+  /* Sections */
+  .pub-section { margin-bottom: 36px; scroll-margin-top: 66px; }
+  .pub-sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--pub-ink);
+  }
+  .pub-sec-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .pub-sec-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: var(--pub-ink);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .pub-sec-sub { font-size: 13px; color: var(--pub-muted); }
+
+  /* Panels & Grids */
+  .pub-panel {
+    background: var(--pub-surface);
+    border: 1px solid var(--pub-border);
+    border-radius: var(--pub-radius);
+    padding: 20px 22px;
+    box-shadow: var(--pub-shadow);
+    margin-bottom: 16px;
+    break-inside: avoid;
+  }
+  .pub-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 15px; }
+
+  /* Tags */
+  .pub-tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .pub-tag-teal { background: var(--pub-accent-soft); color: var(--pub-accent-dark); }
+  .pub-tag-gold { background: var(--pub-gold-soft); color: var(--pub-gold); }
+  .pub-tag-rose { background: var(--pub-rose-soft); color: var(--pub-rose); }
+  .pub-tag-indigo { background: var(--pub-indigo-soft); color: var(--pub-indigo); }
+  .pub-tag-gray { background: var(--pub-surface-alt); color: var(--pub-ink-2); }
+
+  /* Anchors */
+  .pub-anchor-box {
+    background: linear-gradient(180deg, #ffffff 0%, #f9fbfa 100%);
+    border: 1px solid #cce6e2;
+    border-top: 3px solid var(--pub-accent);
+    border-radius: var(--pub-radius);
+    padding: 18px 20px;
+    break-inside: avoid;
+  }
+  .pub-anchor-box h3 { margin: 0 0 8px; font-size: 16px; color: var(--pub-accent-dark); }
+  .pub-anchor-box p { margin: 0; font-size: 14px; color: var(--pub-ink-2); }
+
+  /* Chips */
+  .pub-chips-label { font-size: 12.5px; font-weight: 700; color: var(--pub-muted); margin: 14px 0 8px; letter-spacing: 0.03em; }
+  .pub-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pub-chip {
+    background: var(--pub-surface-alt);
+    border: 1px solid var(--pub-border);
+    border-radius: 9px;
+    padding: 6px 11px;
+    font-size: 13px;
+    color: var(--pub-ink);
+  }
+
+  /* Direction Cards */
+  .pub-dir-item {
+    background: var(--pub-surface);
+    border: 1px solid var(--pub-border);
+    border-radius: var(--pub-radius);
+    padding: 18px 20px;
+    box-shadow: var(--pub-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    break-inside: avoid;
+  }
+  .pub-dir-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .pub-dir-item h3 { margin: 0; font-size: 15.8px; line-height: 1.35; }
+  .pub-dir-item p { margin: 0; font-size: 13.8px; color: var(--pub-ink-2); }
+  .pub-evidence {
+    background: var(--pub-surface-alt);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 12.8px;
+    color: var(--pub-ink-2);
+  }
+  .pub-evidence b { color: var(--pub-ink); }
+
+  /* TokenRank Mini Bar */
+  .pub-rank-bars { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .pub-bar-row { display: grid; grid-template-columns: 118px 1fr 84px; align-items: center; gap: 10px; font-size: 13px; }
+  .pub-bar-track { height: 9px; background: var(--pub-surface-alt); border-radius: 99px; overflow: hidden; }
+  .pub-bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--pub-accent), #14b8a6); }
+
+  /* Pain Cards */
+  .pub-pain-item {
+    background: var(--pub-surface);
+    border: 1px solid var(--pub-border);
+    border-left: 4px solid var(--pub-rose);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--pub-shadow);
+    break-inside: avoid;
+  }
+  .pub-pain-item h3 { margin: 0 0 8px; font-size: 15.5px; color: var(--pub-ink); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .pub-pain-list { margin: 0; padding-left: 18px; font-size: 13.8px; color: var(--pub-ink-2); }
+  .pub-pain-list li { margin-bottom: 6px; }
+  .pub-pain-quote {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: #fff8f8;
+    border-radius: 8px;
+    font-size: 12.8px;
+    color: #881337;
+    border: 1px dashed #fecdd3;
+  }
+
+  /* Filter Toolbar & Table */
+  .pub-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    align-items: center;
+  }
+  .pub-filter-btn {
+    border: 1px solid var(--pub-border);
+    background: var(--pub-surface);
+    color: var(--pub-ink-2);
+    padding: 6px 13px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .pub-filter-btn:hover { border-color: var(--pub-accent); color: var(--pub-accent-dark); }
+  .pub-filter-btn.is-active { background: var(--pub-accent); color: #fff; border-color: var(--pub-accent); }
+  .pub-search-input {
+    margin-left: auto;
+    padding: 6px 12px;
+    border: 1px solid var(--pub-border);
+    border-radius: 99px;
+    font-size: 13px;
+    background: var(--pub-surface);
+    color: var(--pub-ink);
+    min-width: 210px;
+    outline: none;
+  }
+  .pub-search-input:focus { border-color: var(--pub-accent); }
+
+  .pub-table-wrap {
+    overflow-x: auto;
+    background: var(--pub-surface);
+    border: 1px solid var(--pub-border);
+    border-radius: var(--pub-radius);
+    box-shadow: var(--pub-shadow);
+  }
+  table.pub-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.4px;
+    min-width: 780px;
+  }
+  .pub-table th {
+    text-align: left;
+    padding: 11px 13px;
+    background: var(--pub-surface-alt);
+    color: var(--pub-ink);
+    font-weight: 700;
+    font-size: 12.5px;
+    border-bottom: 1px solid var(--pub-border);
+    white-space: nowrap;
+  }
+  .pub-table td {
+    padding: 11px 13px;
+    border-bottom: 1px solid #efede7;
+    vertical-align: top;
+    color: var(--pub-ink-2);
+  }
+  .pub-table tr { break-inside: avoid; }
+  .pub-table tr:last-child td { border-bottom: none; }
+  .pub-table tr:hover td { background: #fbfaf7; }
+  .pub-table td:first-child { font-weight: 700; color: var(--pub-ink); width: 18%; }
+  .pub-table tr.is-hidden { display: none; }
+
+  /* Path & Radar Cards */
+  .pub-rec-card {
+    background: var(--pub-surface);
+    border: 1px solid var(--pub-border);
+    border-radius: var(--pub-radius);
+    padding: 18px 20px;
+    box-shadow: var(--pub-shadow);
+    break-inside: avoid;
+  }
+  .pub-rec-card.is-core { border-left: 4px solid var(--pub-accent); }
+  .pub-rec-card.is-radar { border-left: 4px solid var(--pub-gold); }
+  .pub-rec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .pub-rec-head h3 { margin: 0; font-size: 15.8px; color: var(--pub-ink); }
+  .pub-rec-body { font-size: 13.8px; color: var(--pub-ink-2); margin: 0 0 10px; }
+  .pub-rec-action {
+    background: var(--pub-surface-alt);
+    border-radius: 9px;
+    padding: 9px 12px;
+    font-size: 13px;
+    color: var(--pub-ink);
+  }
+  .pub-rec-action b { color: var(--pub-accent-dark); }
+  .pub-rec-card.is-radar .pub-rec-action b { color: var(--pub-gold); }
+
+  /* Disclaimer */
+  .pub-notice {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 13.2px;
+    color: #78350f;
+    margin-top: 20px;
+    break-inside: avoid;
+  }
+
+  .pub-footer {
+    margin-top: 34px;
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--pub-muted);
+    padding-top: 16px;
+    border-top: 1px solid var(--pub-border);
+  }
+
+  @media (max-width: 720px) {
+    .pub-hero { padding: 22px 18px; }
+    .pub-panel { padding: 16px 15px; }
+    .pub-bar-row { grid-template-columns: 92px 1fr 72px; font-size: 12px; }
+    .pub-search-input { width: 100%; margin-left: 0; }
+  }
+
+  @media print {
+    body { background: #ffffff; font-size: 13.5px; }
+    .pub-nav, .pub-filter-bar { display: none !important; }
+    .pub-wrap { max-width: 100%; padding: 0; }
+    .pub-hero { box-shadow: none; }
+    .pub-kpi, .pub-panel, .pub-dir-item, .pub-pain-item, .pub-rec-card, .pub-table-wrap { box-shadow: none; }
+    .pub-table { min-width: 0; font-size: 12.2px; }
+    .pub-table tr.is-hidden { display: table-row !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="pub-nav">
+  <div class="pub-nav-inner">
+    <div class="pub-brand"><span class="pub-brand-dot"></span>2026.11 AI 实战生态全景调研</div>
+    <div class="pub-nav-links">
+      <a href="#official">1. 核心风向</a>
+      <a href="#directions">2. 八大AI方向</a>
+      <a href="#pains">3. 六大痛点地图</a>
+      <a href="#monetization">4. 24个变现场景</a>
+      <a href="#action">5. 切入路径与雷达</a>
+    </div>
+  </div>
+</nav>
+
+<main class="pub-wrap">
+
+  <!-- HERO + KPI (Card 01 target) -->
+  <div id="card-01">
+    <section class="pub-hero">
+      <div class="pub-hero-meta">
+        <span class="pub-pill pub-pill-gold-hero">一线实况 · 2026年11月</span>
+        <span class="pub-pill pub-pill-hero">脱敏公开分享版</span>
+        <span class="pub-pill pub-pill-hero">样本：AI实战社群 / 公开案例库 / 工具榜单 / 公众号与X热议</span>
+      </div>
+      <h1>2026年11月 AI 实战生态全景调研：方向、痛点、落地与变现</h1>
+      <p class="pub-hero-sub">
+        基于国内头部 AI 商业实战社群 2026 年 11 月末的一手多渠道观测（涵盖 3 万+ 人次实战项目数据、近 3,000 名重度玩家日常 Token 实盘消耗、数百个高频实操问答、50+ 近期代表案例、3,000+ 篇 AI 公众号与 X 行业动态），系统还原当前普通人、内容创作者与中小团队真实在做什么、卡在哪里、以及怎么赚钱。
+      </p>
+      <div class="pub-verdict">
+        <strong>核心总判断：</strong>2026 年底的 AI 实战圈已彻底走出「聊提示词 / 惊叹模型能力」的尝鲜期，全面进入 <strong>「AI Native 生产力基建（个人助理 + 本地 .md 上下文 + MCP + Skill）× 商业结果变现（离流量近 + 垂直行业 AI 工作台/FDE）」</strong> 的深水区。会用 AI 本身已不再稀缺，稀缺的是<strong>稳定拿流量的能力、压低边际成本的流水线、以及把行业经验封装成客户愿意付费的交付结果</strong>。
+      </div>
+    </section>
+
+    <section class="pub-kpi-grid">
+      <div class="pub-kpi">
+        <div class="pub-kpi-label">当期 AI 实战项目报名规模</div>
+        <div class="pub-kpi-val">30,374 <span>人次</span></div>
+        <div class="pub-kpi-note">单期 15 条实战赛道全线 AI 化；其中「个人 AI 助理」单赛道报名突破 10,929 人次，创历史新高。</div>
+      </div>
+      <div class="pub-kpi">
+        <div class="pub-kpi-label">活跃玩家日均 Token 实盘消耗</div>
+        <div class="pub-kpi-val">2,695.78 <span>亿 / 日</span></div>
+        <div class="pub-kpi-note">单日活跃追踪 2,760 人（近30天 4,132+ 人），日折算算力费用约 $73,521；头部个人月耗均破千亿。</div>
+      </div>
+      <div class="pub-kpi">
+        <div class="pub-kpi-label">MCP + Skill 生态渗透率</div>
+        <div class="pub-kpi-val">11,000+ <span>人已接入</span></div>
+        <div class="pub-kpi-note">不再靠人工爬楼抄教程，直接让 Agent 通过 MCP 与 Skill 读取方法论、案例库和本地工作区干活。</div>
+      </div>
+      <div class="pub-kpi">
+        <div class="pub-kpi-label">当月 AI 内容与工具信号密度</div>
+        <div class="pub-kpi-val">24 <span>类已验证场景</span></div>
+        <div class="pub-kpi-note">覆盖 ToB 定制交付、内容 IP 获客、AI 视频矩阵、游戏化虚拟品、微信生态流量、出海 GEO 与小工具。</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- SECTION 1: TOP DIRECTION (Card 02 target) -->
+  <section class="pub-section" id="official">
+    <div class="pub-sec-head">
+      <h2 class="pub-sec-title"><span class="pub-sec-num">1</span>头部风向标正在押注什么？（底层判断与赛道取舍）</h2>
+      <span class="pub-sec-sub">从 300+ 候选方向筛剩 15 条实战主线背后的商业逻辑</span>
+    </div>
+
+    <div class="pub-grid-2" style="margin-bottom: 16px;">
+      <div class="pub-anchor-box">
+        <h3>底层锚点 ①：做离流量更近的事情</h3>
+        <p>
+          AI 把做产品、写代码、产内容的门槛打到接近于 0，市场上供给瞬间爆炸，但用户的注意力时间并没有变多。<strong>谁能持续拿到精准自然流量，或帮企业/老板拿到流量，这件事的价值正在急速放大。</strong>这也是为什么当下做 AI 小程序、AI 工具时，获客验证已被提到比“开发功能”更优先的位置。
+        </p>
+      </div>
+      <div class="pub-anchor-box">
+        <h3>底层锚点 ②：行业 AI 工作台 &amp; FDE（卖结果而非卖工具）</h3>
+        <p>
+          过去帮企业定制软件必须养研发团队；现在懂行业又会用 AI 的个体，可以把一个具体高频痛点封装成<strong>客户看得见、拿来就能用的垂直工作台</strong>。业内形成共识：“未来绝大多数生意，本质上都是包着 Agent 皮卖 Token”，企业服务已清晰分化为 <strong>FDE 定制交付、企业 AI 内训、AI+IP 内容获客</strong> 三条独立路径。
+        </p>
+      </div>
+    </div>
+
+    <div class="pub-panel">
+      <h3 style="margin:0 0 12px; font-size:15.8px;">2026 年底 4 个最清晰的赛道进化与降温信号</h3>
+      <div class="pub-grid-2">
+        <div>
+          <p style="margin:0 0 8px;"><strong>1. 个人上下文（Context）取代提示词成为分水岭：</strong>越来越多一线操盘手用本地纯文本 <code>.md</code> 文件夹搭建个人工作区，打通日程、文档、项目资料和沟通记录，让不同大模型共用同一套大脑，不绑死单一客户端。</p>
+          <p style="margin:0;"><strong>2. 内容侧明确看大「AI 自媒体」与「AI 视频矩阵」：</strong>纯图文搬运卷到头，而结合真实工作流演示的 AI 实用博主、以及低成本情绪故事/科普短视频矩阵，被视为下一阶段流量与商单增量最大的阵地。</p>
+        </div>
+        <div>
+          <p style="margin:0 0 8px;"><strong>3. 明确降温/被淘汰的旧玩法：</strong>纯卖通用 PPT 模板（AI 已让用户自己能做且错过季节高峰）、纯低价接单做 AI 视频（闲鱼价格内卷严重，必须结合营销转化或自有 IP 才有溢价）。</p>
+          <p style="margin:0;"><strong>4. 线下信任价值反向飙升：</strong>AI 让线上信息极度廉价，“AI 越汹涌，越要见真人”成为普遍体感，各地同城 AI 项目沙龙、FDE 实操局与小班实战营明显回暖。</p>
+        </div>
+      </div>
+
+      <div class="pub-chips-label">2026年11月一线实战聚焦的 15+1 个热门赛道清单</div>
+      <div class="pub-chips">
+        <span class="pub-chip">个人 AI 助理</span>
+        <span class="pub-chip">AI + IP 内容获客系统</span>
+        <span class="pub-chip">FDE 入门（企业 AI 服务）</span>
+        <span class="pub-chip">企业 AI 内训</span>
+        <span class="pub-chip">MCP + 业务智库</span>
+        <span class="pub-chip">抖音情感微创新 AI 视频</span>
+        <span class="pub-chip">小红书 AI 自媒体（视频）</span>
+        <span class="pub-chip">微信贴图号（流量主）</span>
+        <span class="pub-chip">公众号垂直小号自动化</span>
+        <span class="pub-chip">小红书 AI 虚拟产品</span>
+        <span class="pub-chip">小红书垂直实体小店</span>
+        <span class="pub-chip">视频号 AI 图书带货</span>
+        <span class="pub-chip">微信小程序（从上线到推广）</span>
+        <span class="pub-chip">流量词英文站（SEO+GEO）</span>
+        <span class="pub-chip">AI 短篇小说投稿</span>
+        <span class="pub-chip">X（推特）AI 自媒体</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: 8 DIRECTIONS (Card 03 & 04 target) -->
+  <section class="pub-section" id="directions">
+    <div class="pub-sec-head">
+      <h2 class="pub-sec-title"><span class="pub-sec-num">2</span>现在一线用户最关注 AI 哪 8 大方向？</h2>
+      <span class="pub-sec-sub">跨社区热帖、工具实盘消耗、公开案例库与开发者黑客松交叉印证</span>
+    </div>
+
+    <div class="pub-grid-2" id="dir-part-a" style="margin-bottom: 15px;">
+      <div class="pub-dir-item">
+        <div class="pub-dir-top">
+          <h3>① 个人 AI 助理、本地大脑与 Harness 工程</h3>
+          <span class="pub-tag pub-tag-teal">全民最爆</span>
+        </div>
+        <p>讨论已从“写什么 Prompt”全面升级为 <strong>Harness（模型之外的配套体系：目录规范、长期记忆、验收标准、权限边界）</strong>。主流做法是用一个纯文本 <code>.md</code> 文件夹沉淀个人工作区，跨工具共享，进一步走向多 Agent 分工协同。</p>
+        <div class="pub-evidence">
+          <b>一线样本：</b>多位重度实践者已做到“AI 干 95% 执行、人只做 5% 判断验收”；有 B2B 业务负责人用 AI 助理盯盘一个月，694 项待办中仅 43 件需要本人处理；多数日常自动化场景正从搭 Coze/n8n 工作流转向直接让 Agent 写脚本。
+        </div>
+      </div>
+
+      <div class="pub-dir-item">
+        <div class="pub-dir-top">
+          <h3>② FDE（企业 AI 定制交付）与企业 AI 内训</h3>
+          <span class="pub-tag pub-tag-gold">高客单 ToB</span>
+        </div>
+        <p>下半年升温最快的 B 端变现方向：一端是 <strong>FDE（驻场/交付式行业 AI 工作台）</strong>，帮中小企业或专家型老板提炼隐性经验，交付可直接跑业务的工作台；另一端是 <strong>企业 AI 内训</strong>，围绕新工具（如豆包工作、WorkBuddy、办公提效）按场/按小时收费。</p>
+        <div class="pub-evidence">
+          <b>一线样本：</b>专家型「CEO 外脑」交付客单 2–5 万元，有 2 人团队 5 个月营收超 50 万；无编程基础的电商运营用 4 个月拿下自动化上片工作台首单；企业 AI 内训常见课酬 2,000 元/小时，有讲师单场线上讲新工具触达 1,500+ 人次。
+        </div>
+      </div>
+
+      <div class="pub-dir-item">
+        <div class="pub-dir-top">
+          <h3>③ AI + 个人 IP 获客、AI 自媒体与 X 增长</h3>
+          <span class="pub-tag pub-tag-teal">高复用红利</span>
+        </div>
+        <p>把行业案例、客户高频咨询原话和同行对标数据喂进 AI 知识库，搭建稳定的内容获客引擎；同时一批实操派直接做 <strong>AI 工作台演示/工具测评自媒体</strong>（小红书、抖音、公众号、X），通过商单、轻量源码/模板包与社群咨询变现。</p>
+        <div class="pub-evidence">
+          <b>一线样本：</b>传统专用车账号用 AI+知识库 30 天跑通获客闭环、线上成交 13 万；某工作台演示抖音号 69 条作品建 12 个群、售 69.8 元完整包；纯 AI 剪辑的 55 分钟商业视频播客在小红书获 26 万观看与万赞；中文/英文 X 创作者陆续跑通单笔近千美元分成与高单价商单。
+        </div>
+      </div>
+
+      <div class="pub-dir-item">
+        <div class="pub-dir-top">
+          <h3>④ AI 视频工业化、漫剧与出海矩阵</h3>
+          <span class="pub-tag pub-tag-indigo">流量天花板</span>
+        </div>
+        <p>单纯炫画面已审美疲劳，当前全面聚焦<strong>故事与情绪微创新（情感短片、中式微恐、历史奇案、动物拟人、亲子古今对话）、低成本自动化矩阵、以及 YouTube 直播/长视频 YPP</strong>。核心竞争力变成“按秒压成本”——自建流水线已将视频成本压到 0.1–0.5 元/秒甚至近零。</p>
+        <div class="pub-evidence">
+          <b>一线样本：</b>出海视频矩阵已跑出数百个开通 YPP 的账号；国内某情感微创新创作者 7 条视频 2,000 万播放、单月变现 1 万+；AI 宠物短片大号小红书 44 万粉估算月商单达 30 万；开源与多通道工具（MiniMax-H3、MAGI-2、Seedance 2.5、Muse+Codex、neonclipping）密集迭代。
+        </div>
+      </div>
+    </div>
+
+    <div class="pub-grid-2" id="dir-part-b">
+      <div class="pub-dir-item">
+        <div class="pub-dir-top">
+          <h3>⑤ AI 轻虚拟产品、游戏化教辅与垂直知识库</h3>
+          <span class="pub-tag pub-tag-teal">新手最快出单</span>
+        </div>
+        <p>虚拟产品已从“1 元泛资料”全面升级为<strong>“强场景 + 强视觉 + 可交互/游戏化 + 岗位知识库”</strong>：例如 HTML 交互闯关课件、漫画知识点图解、幼儿园环创与主题班会课件、垂直岗位话术库、AI 漫剧角色素材包、可提问知识库等。</p>
+        <div class="pub-evidence">
+          <b>一线样本：</b>单个虚拟品从国内做到海外跑出百万级利润；不足千粉的小红书号靠 29.9 元游戏化人生管理系统月销近 4 万；初中历史闯关网页小游戏按年级单卖 9.9 元；HTML 交互课件 30 天卖 1,000+ 单；车险电销话术知识库低赞靠搜索卖出 700+ 单。
+        </div>
+      </div>
+
+      <div class="pub-dir-item">
+        <div class="pub-dir-top">
+          <h3>⑥ 微信生态轻流量变现（贴图号 / 垂直小号 / 视频号带货）</h3>
+          <span class="pub-tag pub-tag-gold">稳健现金流</span>
+        </div>
+        <p>依托微信推荐算法与中老年/下沉/亲子刚需人群，切入极轻：<strong>公众号贴图号</strong>（中老年实拍、怀旧、产业榜单、清单攻略，收藏转发率极高）、<strong>垂直小号自动化</strong>，以及<strong>视频号 AI 修复老照片/历史科普短剧挂车图书和养生品</strong>。</p>
+        <div class="pub-evidence">
+          <b>一线样本：</b>中老年实拍贴图单号坚持熬过首月冷启动后连续 6 天日收益过千；贴图结合 K12 引流出现两天变现过万案例；视频号 AI 修复黑白名人老照片带图书累计售超 1,600 件；科普短剧带童书单品 78 天售出近 6,000 单。
+        </div>
+      </div>
+
+      <div class="pub-dir-item">
+        <div class="pub-dir-top">
+          <h3>⑦ AI 编程做轻量产品、出海站与 GEO 冷启动</h3>
+          <span class="pub-tag pub-tag-indigo">产品复利</span>
+        </div>
+        <p>Vibe Coding 转向<strong>“先写 SPEC 规格、再做最小 MVP、第一天就抢流量”</strong>。出海英文站跑出 <strong>ChatGPT 冷启动（GEO）</strong>——不等漫长 Google 沙盒，靠 Bing 索引 + <code>llms.txt</code> + AI 页面体检首周出美金单；国内聚焦微信小程序、免备案微信小游戏与小红书小工具激励。</p>
+        <div class="pub-evidence">
+          <b>一线样本：</b>有新站上线 7 天 Google 几乎 0 点击，但 ChatGPT 推荐带来 90 独立访客、46% 购买点击率、首周日均 3 单；独立开发者批量跑出 $9.99/月、$29 订阅首单；Mac 菜单栏 $9 AI 额度提醒插件累计收入近万美元；微信小程序出现 3 个月变现 10 万+ 与峰值日活 10 万+ 案例。
+        </div>
+      </div>
+
+      <div class="pub-dir-item">
+        <div class="pub-dir-top">
+          <h3>⑧ 大模型/Agent 工具格局洗牌与“卖铲子”生态</h3>
+          <span class="pub-tag pub-tag-gray">基建与信息差</span>
+        </div>
+        <p>工具侧正在剧烈洗牌：<strong>Codex 存量使用人数第一但体验争议大 → WorkBuddy 凭本土免门槛冲至前列 → Antigravity + Gemini 4 Neon 借性价比与中文/多模态表现猛蹿</strong>。大量用户被账号、支付和配置卡死，也反向催生出一波代充、部署与 Skill 打包生意。</p>
+        <div class="pub-evidence">
+          <b>一线分工共识：</b>复杂工程与代码纪律优先 <code>Claude Opus 5.5 / Codex</code>；中文文案、采集、长上下文与高性价比优先 <code>Gemini 4 Neon / Antigravity</code>；国内免魔法与零基础入门优先 <code>WorkBuddy / DeepSeek Flash / 豆包工作</code>。
+        </div>
+      </div>
+    </div>
+
+    <div class="pub-panel" style="margin-top: 15px;">
+      <div class="pub-grid-2">
+        <div>
+          <h3 style="margin:0 0 8px; font-size:15.2px;">重度玩家真实工具使用梯队（实盘消耗快照）</h3>
+          <p style="margin:0 0 10px; font-size:13.2px; color:var(--pub-muted);">单日追踪 2,760 名重度用户（近30天 4,132+ 人），日耗 2,695 亿 Token，头部工具呈现“多模型混编、按任务分工”格局：</p>
+          <div class="pub-rank-bars">
+            <div class="pub-bar-row"><span>#1 Codex</span><div class="pub-bar-track"><div class="pub-bar-fill" style="width:95%"></div></div><span class="pub-tag pub-tag-gray">存量最大</span></div>
+            <div class="pub-bar-row"><span>#2 Claude Code</span><div class="pub-bar-track"><div class="pub-bar-fill" style="width:82%"></div></div><span class="pub-tag pub-tag-gray">工程最稳</span></div>
+            <div class="pub-bar-row"><span>#3 WorkBuddy</span><div class="pub-bar-track"><div class="pub-bar-fill" style="width:74%"></div></div><span class="pub-tag pub-tag-teal">本土飙升</span></div>
+            <div class="pub-bar-row"><span>#4–5 dsh / AGY</span><div class="pub-bar-track"><div class="pub-bar-fill" style="width:62%"></div></div><span class="pub-tag pub-tag-gold">黑马爆发</span></div>
+          </div>
+        </div>
+        <div>
+          <h3 style="margin:0 0 8px; font-size:15.2px;">近期开发者黑客松作品折射的高阶落地形态</h3>
+          <p style="margin:0 0 6px; font-size:13.3px; color:var(--pub-ink-2);">80% 以上实战作品已告别“通用聊天框”，全部落到<strong>「垂直业务闭环工作台」</strong>：</p>
+          <ul style="margin:0; padding-left:18px; font-size:13px; color:var(--pub-ink-2);">
+            <li><b>内容与 IP 闭环：</b>创始人语音编导 Agent、采访工作台、评论区情绪淘金 Agent、输入账号链接自动产出“对标说明书”、课程成交文案全套生产 Agent</li>
+            <li><b>电商与出海决策：</b>跨境新品 AI 作战室（新品风险与利润预判）、亚马逊主图/A+全套工作流、海外差评洞察、YouTube 视频解析转剪映二创草稿 Agent</li>
+            <li><b>垂直行业服务：</b>7 天 AI 职业尽调系统、摄影师 AI 微信销售助手、人力资源用工合规 Agent、医疗器械出海情报 Agent</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: 6 PAINS (Card 05 target) -->
+  <section class="pub-section" id="pains">
+    <div class="pub-sec-head">
+      <h2 class="pub-sec-title"><span class="pub-sec-num">3</span>一线用户最真实的 6 大痛点地图</h2>
+      <span class="pub-sec-sub">避开这 6 类高频深坑，能省下至少 70% 的无效试错时间</span>
+    </div>
+
+    <div class="pub-grid-2">
+      <div class="pub-pain-item">
+        <h3><span>痛点 1：认知过载与“知识的诅咒”</span><span class="pub-tag pub-tag-rose">最高频</span></h3>
+        <ul class="pub-pain-list">
+          <li>面对动辄数万字教程和满屏新概念（Harness / MCP / Skill / Worktree），普通人直接陷入理解瘫痪。</li>
+          <li>许多教程本身“AI 味重、表意不清”，新手即便靠 AI 代劳跑完了流程，本人依然稀里糊涂，不知道怎么迁移到自己的真实工作里。</li>
+          <li>常见卡顿：过度纠结知识库目录架构、担心上下文污染，迟迟迈不出第一步。</li>
+        </ul>
+        <div class="pub-pain-quote">高频吐槽：“中文都认识，拼在一起看得大脑缺氧——教的人觉得太基础不用解释，学的人第一步就卡死了。”</div>
+      </div>
+
+      <div class="pub-pain-item">
+        <h3><span>痛点 2：账号、网络、支付与权限的“基建地狱”</span><span class="pub-tag pub-tag-rose">最耗心神</span></h3>
+        <ul class="pub-pain-list">
+          <li><b>封号与认证连环坑：</b>海外主力模型频繁触发身份 KYC 认证甚至认证后仍被封；低价买的成品号集中翻车；账号改区、扫码验证死循环、国内信用卡付款被拒成日常痛点。</li>
+          <li><b>环境与数据打通受阻：</b>聊天软件版本升级导致本地读取脚本失效；工具默认切云端发不出消息、额度突然缩水 25–40%、C 盘空间爆满、企业协同软件安全策略拦截。</li>
+        </ul>
+        <div class="pub-pain-quote">一线应对趋势：开始普遍采用“双海外模型互备”或“Agent 全流程国产化（WorkBuddy / DeepSeek / 豆包）”以规避网络与封号中断。</div>
+      </div>
+
+      <div class="pub-pain-item">
+        <h3><span>痛点 3：平台反 AI 审核、同质化限流与合规红线</span><span class="pub-tag pub-tag-rose">最致命</span></h3>
+        <ul class="pub-pain-list">
+          <li><b>公众号/贴图：</b>易被判「低创作度/洗稿」导致推荐归零；滥用曝光卡触发人工审核变 0 阅读；实拍出镜人脸与实名人不一致直接被限发文。</li>
+          <li><b>短视频/小红书：</b>全 AI 画面+纯合成音极易被视频号判不符规范；2s 跳出率 &gt;30% 死卡 500 播放池；小红书笔记提特定海外/第三方工具名会被判引流限流；AI 自动发布易收警告；海外 Shorts 爆完后常因同质化被取消分成。</li>
+          <li><b>法律与资质红线：</b>有 AI 虚拟演员接美瞳广告因说“戴着舒服”被市监局重罚 <b>6.8 万元</b>；个人主体小程序涉 AI 生成内容备案走不通（须企业主体 2–3 个月）；知名绘本/IP 版权风险极高。</li>
+        </ul>
+      </div>
+
+      <div class="pub-pain-item">
+        <h3><span>痛点 4：“沉迷搭系统、不面向市场”与 AI 味顽疾</span><span class="pub-tag pub-tag-gold">进阶通病</span></h3>
+        <ul class="pub-pain-list">
+          <li><b>过度工程化假努力：</b>不少玩家把内容助手规则迭代到几十条、界面做得很酷炫，却不发作品、不盯「哪一句聊断了」「商品卡点击率」这些离成交最近的转化节点。</li>
+          <li><b>去 AI 味成本高：</b>文案自造词、堆砌形容词、小说对话像车轱辘话、批量生图串味严重，催生出专门的“发前 AI 味质检与风控词替换工具”。</li>
+          <li><b>伪 AI 错配：</b>小体量低频生意强行套重型知识库与复杂工作流，ROI 远不如人工直接测市场。</li>
+        </ul>
+      </div>
+
+      <div class="pub-pain-item">
+        <h3><span>痛点 5：ToB（FDE / 内训）获客断层与交付失控</span><span class="pub-tag pub-tag-gold">B端卡点</span></h3>
+        <ul class="pub-pain-list">
+          <li><b>有案例没客源：</b>手握 20+ 内部提效工具却找不到外部付费企业，挂低价平台几乎零转化；线下陌生拜访谈公益课也常碰壁；缺乏从低客单体验向万元级企业单跃迁的路径。</li>
+          <li><b>交付边界失控：</b>企业需求碎片化，接单后陷入反复重构、权限与运维扯皮；政务/大型企业强要求本地部署，涉密案例还无法对外展示；很多技术出身者卡在“卖工具而不是卖结果”。</li>
+        </ul>
+      </div>
+
+      <div class="pub-pain-item">
+        <h3><span>痛点 6：算力/生视频成本倒挂与大厂“吞噬焦虑”</span><span class="pub-tag pub-tag-indigo">商业风险</span></h3>
+        <ul class="pub-pain-list">
+          <li><b>成本与佣金失衡：</b>AI 视频不按秒核价盲目抽卡极易烧穿预算（一线控制红线约 0.3 元/秒）；选品单价太低会导致数万播放仅赚几十元佣金，或数百万流水只剩微薄佣金。</li>
+          <li><b>大厂降维打击：</b>剪映直接接入豆包工作、大厂推出免费翻译 Agent、工具平台积分有效期缩短开始算账、模型月月换代——买年卡易砸手里，纯套壳单点应用随时可能被官方原生能力吞噬。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: MONETIZATION MATRIX (Card 06 target) -->
+  <section class="pub-section" id="monetization">
+    <div class="pub-sec-head">
+      <h2 class="pub-sec-title"><span class="pub-sec-num">4</span>AI 落地与商业变现全景矩阵（24 个已验证场景）</h2>
+      <span class="pub-sec-sub">在线网页版支持点击标签筛选与实时关键词搜索</span>
+    </div>
+
+    <div class="pub-filter-bar" id="filterBar">
+      <button class="pub-filter-btn is-active" data-filter="all">全部 (24)</button>
+      <button class="pub-filter-btn" data-filter="tob">🏢 B端 FDE / 内训</button>
+      <button class="pub-filter-btn" data-filter="content">📱 内容 / IP / 视频</button>
+      <button class="pub-filter-btn" data-filter="virtual">📦 虚拟品 / 教辅 / 电商</button>
+      <button class="pub-filter-btn" data-filter="product">🌍 出海 / 产品 / 小游戏</button>
+      <button class="pub-filter-btn" data-filter="infra">🛠 卖铲子 / 服务</button>
+      <input type="text" class="pub-search-input" id="matrixSearch" placeholder="搜索关键词（如：教辅、视频号、出海）..." />
+    </div>
+
+    <div class="pub-table-wrap">
+      <table class="pub-table" id="monetizationTable">
+        <thead>
+          <tr>
+            <th>落地与变现场景</th>
+            <th>变现模式 &amp; 客单/实测区间</th>
+            <th>核心 AI 赋能链路</th>
+            <th>真实卡点 / 风险提示</th>
+            <th>适配人群</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-cats="tob content">
+            <td>AI + IP 获客系统（垂直业务导流）</td>
+            <td>前端引流 + 后端高客单成交；案例：传统行业号 30 天线上成交 13 万、成熟工作台月利润 6 位数</td>
+            <td>业务知识库 + 客户咨询原话 + AI 辅助选题脚本 + 评论/私信复盘闭环</td>
+            <td>须有明确后端产品/服务；忌沉迷调规则不持续发内容</td>
+            <td><span class="pub-tag pub-tag-teal">有业务/专业服务</span></td>
+          </tr>
+          <tr data-cats="tob">
+            <td>FDE 专家外脑 / 行业 AI 工作台</td>
+            <td>2–5 万/单（成熟团队可达 16 万–百万级试点）；案例：2 人团队 5 个月营收 50 万+</td>
+            <td>提炼专家隐性判断标准 + 搭建本地/云端工作台 + POC 演示转正式交付</td>
+            <td>需懂垂类业务与售前聊单；严防需求蔓延与交付失控</td>
+            <td><span class="pub-tag pub-tag-gold">有行业/B端背景</span></td>
+          </tr>
+          <tr data-cats="tob">
+            <td>企业 AI 内训 &amp; 城市 AI 夜校</td>
+            <td>企业内训 2,000 元/时～日薪过万；夜校 499–2,999 元；单场线上新工具课可达 1,500+ 人次</td>
+            <td>紧跟新工具（豆包工作/WorkBuddy/办公提效）出实操课 + AI 助教带练</td>
+            <td>首单冷启动难；可先靠社区/协会试讲或行业认证敲门</td>
+            <td><span class="pub-tag pub-tag-gold">擅长表达/培训</span></td>
+          </tr>
+          <tr data-cats="content">
+            <td>AI 自媒体（工作台演示 / 工具测评）</td>
+            <td>商单（1,000–5,500元/条）+ 69.8–199元模板源码包 + 社群咨询；新号 2 个月跑出月入五位数</td>
+            <td>录屏演示真实工作台/Skill + AI 写稿剪辑 + 公众号/小红书/抖音多端分发</td>
+            <td>小红书慎提外部工具名防引流限流；须有真实实操体感</td>
+            <td><span class="pub-tag pub-tag-teal">爱折腾AI/自媒体</span></td>
+          </tr>
+          <tr data-cats="content">
+            <td>纯 AI 长视频/播客剪辑与口播矩阵</td>
+            <td>品牌商单 + 私域高客单转化；案例：纯 AI 剪 55 分钟商业播客单条 26 万看/万赞</td>
+            <td>真人只出口播观点 + 多模态模型/Agent 自动化粗剪、字幕、动效与切片</td>
+            <td>核心仍在选题网感与真人信任背书，剪辑只是杠杆</td>
+            <td><span class="pub-tag pub-tag-teal">知识IP/口播博主</span></td>
+          </tr>
+          <tr data-cats="virtual content">
+            <td>K12 / 教辅游戏化虚拟品 &amp; 交互课件</td>
+            <td>9.9–29.9 元自动发货走量 + 私域转化；案例：HTML 交互课件月销 1,000+ 单、历史闯关小游戏按年级卖 9.9 元</td>
+            <td>AI 编写 HTML 闯关小游戏 / 漫画图解教辅 / 强剧情式 PPT 课件，社媒笔记测品</td>
+            <td>强季节性（开学/期中期末）；电子资源类目门槛收紧</td>
+            <td><span class="pub-tag pub-tag-teal">零基础/教培背景</span></td>
+          </tr>
+          <tr data-cats="virtual">
+            <td>垂直岗位知识库 / 可问答智能体</td>
+            <td>按份/订阅买断（19.9–299 元）；案例：车险电销话术库卖 700+ 单、电子书升级智能体定价翻倍</td>
+            <td>用一线岗位实战经验封装可检索、可问答的知识库与 SOP 导图</td>
+            <td>必须有真实一线语料和结果背书，否则沦为 1 元泛资料</td>
+            <td><span class="pub-tag pub-tag-teal">垂直岗位老手</span></td>
+          </tr>
+          <tr data-cats="content virtual">
+            <td>公众号贴图号 &amp; 产业清单/干货图文</td>
+            <td>流量主广告（10 万阅读约 1,000 元）+ 资料包/旅游/教育引流；案例：中老年实拍连 6 天日入过千</td>
+            <td>AI 生成产业清单/怀旧/科普贴图 + 实拍混排 + 批量备稿存草稿箱日更</td>
+            <td>严防低创判罚与人脸实名不一致；禁用曝光卡；补个人观点</td>
+            <td><span class="pub-tag pub-tag-teal">零基础轻启动</span></td>
+          </tr>
+          <tr data-cats="content">
+            <td>视频号 AI 图书 / 教辅 / 养生带货</td>
+            <td>橱窗 CPS 佣金（优先选 39 元以上高佣版）；案例：20 天出 119 单赚 5,400+、童书科普短剧 78 天近 6,000 单</td>
+            <td>二创脚本 + AI 修复老照片/科普短剧/原声图集挂车带货</td>
+            <td>2s 跳出率 &gt;30% 卡 500 池；避开全 AI 画面+纯合成音雷同</td>
+            <td><span class="pub-tag pub-tag-teal">零基础/图文玩家</span></td>
+          </tr>
+          <tr data-cats="content">
+            <td>AI 情感/亲子古今对话/历史短片 IP</td>
+            <td>星图/蒲公英商单 + 平台激励；案例：亲子古今对话 12 条吸粉 32 万、7 条视频 2,000 万播月赚 1 万+、宠物 AI 号月商单估 30 万</td>
+            <td>爆款拆解微改编 + 角色一致性控制 + 低价视频模型（MiniMax-H3/Seedance等）出片</td>
+            <td>决胜点在剧本情绪与人设，不在画面堆料；成本控在 3 毛/秒内</td>
+            <td><span class="pub-tag pub-tag-indigo">内容/视频创作者</span></td>
+          </tr>
+          <tr data-cats="content virtual">
+            <td>AI 漫剧承制 &amp; 角色资产素材包（上游卖水）</td>
+            <td>漫剧承制 3–15 万/部（5 人 30 天变现 8 万）；上游角色三视图素材包 16.9 元/份（57 天售 172 份）</td>
+            <td>流水线产出连续漫剧，或专做一致角色三视图/表情/提示词包卖给创作者</td>
+            <td>漫剧团队较重，但上游卖角色资产与提示词包极轻、门槛低</td>
+            <td><span class="pub-tag pub-tag-indigo">视频玩家/视觉派</span></td>
+          </tr>
+          <tr data-cats="content product">
+            <td>YouTube AI 视频 / 直播 YPP 出海</td>
+            <td>AdSense 美金广告分成；案例：出海社群累计跑通 500+ YPP 账号，长视频/直播持续出量</td>
+            <td>AI 长视频/动画/野外求生/直播流自动化生产与多语言分发</td>
+            <td>Shorts 极易因同质化被取消 YPP；需熬过前期 0 播冷启动</td>
+            <td><span class="pub-tag pub-tag-indigo">内容出海玩家</span></td>
+          </tr>
+          <tr data-cats="content product">
+            <td>中文 / 英文 X（推特）AI 自媒体</td>
+            <td>中文靠商单/私域/种子用户；英文靠官方分成（100 万曝光科技/金融号 $1,200–$1,730，成熟组月剩 $2,600–$9,100）</td>
+            <td>Bot 协同 + 创作 Skill 流水线 + 推荐清单/干货长帖起号 + 切强需求垂类</td>
+            <td>平台改规封杀刷评/搬运/互转；约四成高曝光样本分成为 $0</td>
+            <td><span class="pub-tag pub-tag-indigo">信息敏感/出海派</span></td>
+          </tr>
+          <tr data-cats="product">
+            <td>出海流量词英文站（SEO + ChatGPT GEO）</td>
+            <td>AdSense + SaaS 订阅（$9.99–$29/单）；案例：游戏热词站月入 $3,700+、新站首周靠 ChatGPT 日出 3 单</td>
+            <td>挖刚冒头英文新词 + AI 建站 + Bing 索引/llms.txt/AI 体检抢大模型自然推荐</td>
+            <td>避开 Google AI 摘要已直接给答案的词；需深耕单站勿盲目铺站</td>
+            <td><span class="pub-tag pub-tag-indigo">产品/AI编程玩家</span></td>
+          </tr>
+          <tr data-cats="product">
+            <td>微信小程序 / 微信小游戏 / 小红书小工具</td>
+            <td>流量主广告 + 图片/门店订阅 + 平台 2 亿曝光激励；案例：单款小程序 3 个月 10 万+、峰值日活 10 万+</td>
+            <td>AI 编程 2 小时出 MVP + 强配置“转发分享”入口 + 5 名真实用户验证迭代</td>
+            <td>生成类小程序须企业备案（2–3 月）；微信小游戏免备案成新蓝海</td>
+            <td><span class="pub-tag pub-tag-indigo">产品/AI编程玩家</span></td>
+          </tr>
+          <tr data-cats="product">
+            <td>海外小众微工具 &amp; 小语种数字资产包</td>
+            <td>一次性买断（$9–$49）赚汇率与信息差；案例：Mac Claude 额度小插件月入 $1,665、西语 AI 资源包 30 天收 $8,529</td>
+            <td>抓高频微小痛点（额度提醒/格式转换/工具合集）+ 自然搜索与社媒获客</td>
+            <td>需配海外收款网关（MOR）；防大厂原生内置吞噬</td>
+            <td><span class="pub-tag pub-tag-indigo">独立开发者</span></td>
+          </tr>
+          <tr data-cats="product content">
+            <td>可试玩游戏广告（Playable Ads）承制</td>
+            <td>B 端买量广告素材承制费（一人替代传统程序+美术小团队），新兴冷门高毛利</td>
+            <td>用 AI 编程将核心交互压到 35–45 秒轻量 HTML5 可试玩素材交付广告主</td>
+            <td>需要理解游戏/App 买量转化逻辑，切入甲方投放渠道</td>
+            <td><span class="pub-tag pub-tag-indigo">互动创意/开发者</span></td>
+          </tr>
+          <tr data-cats="virtual">
+            <td>小红书垂直小店 &amp; AI 实物个性定制</td>
+            <td>1688 代发/AI 照片转冰箱贴、钥匙扣、微信红包封面（7.8 元单品售 1 万+ 单）；头部垂直小店月销 400 万+</td>
+            <td>选品/测品 Skill 每日发 3–5 篇 AI 笔记测加购，出单后转实拍与供应链履约</td>
+            <td>禁拼多多二次单号代发；AI 图做封面内页须配实拍防违规</td>
+            <td><span class="pub-tag pub-tag-teal">电商/零基础执行</span></td>
+          </tr>
+          <tr data-cats="virtual">
+            <td>个人效率/游戏化管理数字模板</td>
+            <td>14.9–29.9 元虚拟品走量；案例：不足千粉账号单品游戏化人生管理系统月销近 4 万</td>
+            <td>结合 Notion/网页/表格把备考、自律、人生规划做成打卡积分游戏化系统</td>
+            <td>单品有衰退周期，须持续改展示结构并开发细分人群新品</td>
+            <td><span class="pub-tag pub-tag-teal">零基础/产品思维</span></td>
+          </tr>
+          <tr data-cats="content">
+            <td>AI 短篇小说（小程序投稿 / 番茄分成）</td>
+            <td>买断稿费 + 平台分成；单篇约 1.1 万字，批量投递 80+ 编辑过稿变现</td>
+            <td>拆文 Skill 拆爆款骨架 + 导语抽卡 + 对话占比 60–70% + 人工去 AI 味精修</td>
+            <td>纯 AI 直出多为车轱辘话难过稿；须有网文网感与耐心改稿</td>
+            <td><span class="pub-tag pub-tag-gray">网文爱好者</span></td>
+          </tr>
+          <tr data-cats="content virtual">
+            <td>网盘拉新 + 闲鱼低价引流矩阵</td>
+            <td>拉新分成（0.1 元资料做钩子）；案例：多号矩阵跑出月四位数到长期百万级累计变现</td>
+            <td>AI 批量去重出片 + 自动化多号管理 + 先上架测出单再采购资料</td>
+            <td>极吃执行力与多号防封运维；偏体力活但现金流直接</td>
+            <td><span class="pub-tag pub-tag-gray">矩阵执行派</span></td>
+          </tr>
+          <tr data-cats="content product">
+            <td>跨境 0 投流 AI 短视频电商 / 短剧投放</td>
+            <td>独立站自然流订单（有深圳卖家案例月入 8 万美金）或 TikTok/FB 短剧分佣</td>
+            <td>AI 批量做海外风格带货视频/虚拟试穿/Agent 批量搭建海外投放计划</td>
+            <td>需要海外社媒起号、跨境物流收款或投放操盘经验</td>
+            <td><span class="pub-tag pub-tag-gold">跨境电商玩家</span></td>
+          </tr>
+          <tr data-cats="infra tob">
+            <td>高阶专家 AI 数据标注（海内外平台）</td>
+            <td>海外平台时薪最高 $210，国内垂直专家单时 400 元起</td>
+            <td>面向金融、法律、编程、教育等专业背景人员为大模型输出做专业评测纠偏</td>
+            <td>强依赖专业学历/行业履历，属稳健时间变现型现金流</td>
+            <td><span class="pub-tag pub-tag-gold">垂类专业人士</span></td>
+          </tr>
+          <tr data-cats="infra">
+            <td>AI 订阅配置 / Skill 打包 / 开源 AI 硬件</td>
+            <td>远程部署 299 元/次、Skill 合集 199 元、ESP32 入门硬件套件与教程分销（有 B 站代充 43 天营收 11 万+ 案例）</td>
+            <td>做踩坑实拍教程引流，承接配置部署或分销开源硬件/固件套件</td>
+            <td><b>账号代充类具强封号与售后合规风险</b>，建议优先走合规教程与开源硬件</td>
+            <td><span class="pub-tag pub-tag-rose">⚠️ 区分合规边界</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 5: ACTION PATHS & RADAR (Card 07 target) -->
+  <section class="pub-section" id="action">
+    <div class="pub-sec-head">
+      <h2 class="pub-sec-title"><span class="pub-sec-num">5</span>实战切入路径与 6 大跨界趋势雷达</h2>
+      <span class="pub-sec-sub">先按自身底牌对号入座，再用跨界雷达校准半年内的方向</span>
+    </div>
+
+    <h3 style="margin: 0 0 12px; font-size: 16px; color: var(--pub-accent-dark);">Part A｜不同背景的 4 条最高性价比切入路径</h3>
+    <div class="pub-grid-2" style="margin-bottom: 22px;">
+      <div class="pub-rec-card is-core">
+        <div class="pub-rec-head">
+          <h3>路径 1：已有实体业务、专业服务或行业经验</h3>
+          <span class="pub-tag pub-tag-teal">首选 AI+IP / FDE</span>
+        </div>
+        <p class="pub-rec-body">别去和新手卷 1 元资料。直接把你过去 3 年客户最常问的 20 个问题和真实案例整理成知识库，跑通「AI + IP 获客」；自己跑通后，把这套工作台打包成 10 页案例，卖给同行业其他老板就是 2–5 万客单的垂类 FDE。</p>
+        <div class="pub-rec-action"><b>关键动作：</b>先收紧服务对象和精准搜索词，稳发 15 条解决真问题的内容，紧盯私信/咨询率而非盲目追大曝光。</div>
+      </div>
+
+      <div class="pub-rec-card is-core">
+        <div class="pub-rec-head">
+          <h3>路径 2：内容创作者、自媒体或爱折腾 AI 工具的人</h3>
+          <span class="pub-tag pub-tag-teal">首选 AI实用派 / AI剪辑</span>
+        </div>
+        <p class="pub-rec-body">别写千篇一律的模型发布通稿，转做「工作台实拍演示 + 踩坑避坑复盘」，把复杂技术翻译成看得见的成品；同时用纯 AI 剪辑把长口播/播客的后期时间砍掉 80%，腾出精力打磨选题、接商单与卖轻工具包。</p>
+        <div class="pub-rec-action"><b>关键动作：</b>每条内容围绕“原来多麻烦 → 用 AI 怎么搞定 → 真实数据/踩坑”，保留真人观点和实拍画面防低创限流。</div>
+      </div>
+
+      <div class="pub-rec-card is-core">
+        <div class="pub-rec-head">
+          <h3>路径 3：零技术基础、想低成本跑通副业 0→1 的新手</h3>
+          <span class="pub-tag pub-tag-teal">首选 轻虚拟品 / 微信轻图文</span>
+        </div>
+        <p class="pub-rec-body">绕开重资产和复杂开发，直接从「强场景虚拟品（教辅图解、交互课件、岗位话术库）」「公众号贴图号」或「视频号图书带货」起步——用 10 篇笔记快速测品拿正反馈，把精力花在选品和改写开头，而不是搭复杂系统。</p>
+        <div class="pub-rec-action"><b>关键动作：</b>先上市场拿真实点击与加购数据，不要在未发布前反复打磨完美方案。</div>
+      </div>
+
+      <div class="pub-rec-card is-core">
+        <div class="pub-rec-head">
+          <h3>路径 4：产品经理、开发者或具备出海视野的玩家</h3>
+          <span class="pub-tag pub-tag-indigo">首选 出海GEO / 轻产品</span>
+        </div>
+        <p class="pub-rec-body">用 AI 编程把单一小痛点做成独立英文站、海外微工具、免备案微信小游戏或小红书互动小工具；上线第一天就同步布局 ChatGPT GEO 冷启动与海外小语种市场，赚取 5–10 倍定价差与汇率差。</p>
+        <div class="pub-rec-action"><b>关键动作：</b>先验证“同赛道新站有真实流量 + 有真实付费”再动手，上线必加分享裂变入口并让至少 5 名真实用户试用。</div>
+      </div>
+    </div>
+
+    <h3 style="margin: 0 0 12px; font-size: 16px; color: var(--pub-gold);">Part B｜未来 6–12 个月必须盯紧的 6 大跨界趋势雷达</h3>
+    <div class="pub-grid-2">
+      <div class="pub-rec-card is-radar">
+        <div class="pub-rec-head">
+          <h3>1. GEO（大模型推荐流量）正在重写冷启动</h3>
+          <span class="pub-tag pub-tag-gold">流量入口迁移</span>
+        </div>
+        <p class="pub-rec-body">新站上线首周即可靠 ChatGPT 联网推荐直接出美金单（购买点击率高达 46%）；国内微信 AI 搜索/智能助手触点也在加速铺开（日活已破 3,000 万级）。</p>
+        <div class="pub-rec-action"><b>启示：</b>写内容与做网页时，把核心答案、价格权益和适用场景写清楚，让大模型能直接引用和推荐你。</div>
+      </div>
+
+      <div class="pub-rec-card is-radar">
+        <div class="pub-rec-head">
+          <h3>2. 大厂“吞噬单点应用”明显提速</h3>
+          <span class="pub-tag pub-tag-rose">护城河警报</span>
+        </div>
+        <p class="pub-rec-body">主流剪辑软件直接接入大模型工作流、免费翻译 Agent 上线、平台积分有效期收紧开始商业化算账——纯功能套壳工具的生存窗口越来越短。</p>
+        <div class="pub-rec-action"><b>启示：</b>长期壁垒只留在三个地方：<b>私有业务上下文、稳定自然流量入口、深入场景的交付闭环</b>。</div>
+      </div>
+
+      <div class="pub-rec-card is-radar">
+        <div class="pub-rec-head">
+          <h3>3. 海外低内卷数字资产与小语种套利</h3>
+          <span class="pub-tag pub-tag-gold">跨市场红利</span>
+        </div>
+        <p class="pub-rec-body">国内卷到 1 元的资料包在西语区可月收 $8,500+；只查模型额度的 $9 桌面小插件累计营收近万刀；英文区高价值垂类（科技/金融/历史）平台分成单价是泛娱乐的 3–4 倍。</p>
+        <div class="pub-rec-action"><b>启示：</b>把国内验证过的轻产品、教辅、工具逻辑做多语种复制，往往比在国内红海硬卷轻松得多。</div>
+      </div>
+
+      <div class="pub-rec-card is-radar">
+        <div class="pub-rec-head">
+          <h3>4. 交互化内容：小游戏免备案 + Playable Ads + 小工具</h3>
+          <span class="pub-tag pub-tag-gold">新内容形态</span>
+        </div>
+        <p class="pub-rec-body">AI 编程把可交互 HTML 课件、微信免备案小游戏、35–45 秒可试玩广告（Playable Ads）和小红书小工具（平台 2 亿曝光激励）的制作成本压到了小时级。</p>
+        <div class="pub-rec-action"><b>启示：</b>“可玩、可测、可互动”的轻网页正成为比静态图文更强的新一代裂变钩子。</div>
+      </div>
+
+      <div class="pub-rec-card is-radar">
+        <div class="pub-rec-head">
+          <h3>5. “上游卖水”与开源 AI 硬件走红</h3>
+          <span class="pub-tag pub-tag-gold">细分蓝海</span>
+        </div>
+        <p class="pub-rec-body">AI 漫剧火了，卖角色三视图素材包就能轻松出单；AI 绘图火了，7.8 元定制红包封面单品能卖过万单；开源 ESP32/旧手机改造硬件在短视频自带极强传播力。</p>
+        <div class="pub-rec-action"><b>启示：</b>紧盯热门 AI 赛道上游缺的“标准素材包、质检工具与入门套件”，竞争小且回款快。</div>
+      </div>
+
+      <div class="pub-rec-card is-radar">
+        <div class="pub-rec-head">
+          <h3>6. OPC（一人公司）形态与地方政策扶持</h3>
+          <span class="pub-tag pub-tag-indigo">组织演进</span>
+        </div>
+        <p class="pub-rec-body">“1 人 + 多 Agent 军团”正与实体供应链和地方 AI 园区结合（多地已推出极低价工位与算力补贴，优先扶持 AI 内容出海与一人公司）。</p>
+        <div class="pub-rec-action"><b>启示：</b>小团队不必急着盲目扩招，先用个人助理与自动化流水线把单人产值拉高 5–10 倍。</div>
+      </div>
+    </div>
+
+    <div class="pub-notice">
+      <strong>说明与理性提示：</strong>本报告基于 2026 年 11 月下旬一线 AI 商业实战生态的多源公开与脱敏样本整理，已去除个人隐私及受限社群内部细节，供学习交流与趋势研判参考。文中提及的营收、销量与流量数据多来自实操者公开复盘或页面样本，存在明显的执行力差异与幸存者偏差，任何方向落地前均建议结合自身资源小成本快速验证。
+    </div>
+  </section>
+
+  <footer class="pub-footer">
+    2026年11月 AI 实战生态全景调研（脱敏公开分享版） · 整理于 2026-11-27
+  </footer>
+</main>
+
+<script>
+(function() {
+  const btns = document.querySelectorAll('#filterBar .pub-filter-btn');
+  const rows = document.querySelectorAll('#monetizationTable tbody tr');
+  const searchInput = document.getElementById('matrixSearch');
+  let activeFilter = 'all';
+
+  function applyFilter() {
+    const q = (searchInput.value || '').trim().toLowerCase();
+    rows.forEach(row => {
+      const cats = (row.getAttribute('data-cats') || '').split(/\s+/);
+      const text = row.textContent.toLowerCase();
+      const catOk = activeFilter === 'all' || cats.includes(activeFilter);
+      const qOk = !q || text.includes(q);
+      row.classList.toggle('is-hidden', !(catOk && qOk));
+    });
+  }
+
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btns.forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      activeFilter = btn.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  if (searchInput) searchInput.addEventListener('input', applyFilter);
+
+  const navLinks = document.querySelectorAll('.pub-nav-links a');
+  const sections = Array.from(navLinks).map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + entry.target.id));
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  sections.forEach(sec => observer.observe(sec));
+})();
+</script>
+</body>
+</html>
